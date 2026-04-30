@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Projects - Portfolio</title>
+    <link rel="stylesheet" href="Project.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- ======================Start- Logo Download======================== -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="logo-loader">&lt;AH/&gt;</div>
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+    <!-- ======================End- Logo Download======================== -->
+    <!-- ==================Scroll==================== -->
+    <button id="scrollTopBtn">⬆</button>
+    <!-- ==================Scroll==================== -->
+    <!-- =====================Start Logo=========================== -->
+    <header class="main-navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-right">
+                <div class="custom-logo">
+                    <i class="fas fa-code"></i>
+                    <span class="logo-text">A<span>H</span></span>
+                </div>
+                <span class="account-label">My Account</span>
+            </div>
+
+
+            <!-- <div class="theme-switch" id="theme-toggle"> -->
+            <div class="notification-container" id="theme-toggle">
+                <i class="far fa-bell"></i>
+                <span class="dot"></span>
+            </div>
+
+        </div>
+    </header>
+    <!-- =====================End Logo=========================== -->
+    <div class="app-container">
+        <header class="page-header">
+            <nav class="breadcrumbs">
+                <a href="index.html"><i class="fas fa-home"></i>
+                    <span onclick="location.reload()" style="cursor:pointer">Home</span>
+                </a>
+                <i class="fas fa-chevron-right"></i>
+                <span class="active">Projects</span>
+            </nav>
+
+            <div class="header-main">
+                <div class="title-area">
+                    <h1>All Projects</h1>
+                    <p>A collection of all your projects. Click on any project to view details.</p>
+                </div>
+                <div class="actions-area">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="projectSearch" placeholder="Search projects..." autocomplete="off">
+                        <div id="searchSuggestions" class="suggestions"></div>
+                    </div>
+                    <button class="btn-add" onclick="openModal()"><i class="fas fa-plus"></i> New Project</button>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <div class="total-count">Total: <span id="totalNum">0</span> projects</div>
+            </div>
+        </header>
+
+        <main class="projects-grid" id="projectsContainer">
+
+        </main>
+
+        <footer class="pagination">
+            <button class="page-arrow" id="prevPage"><i class="fas fa-chevron-left"></i></button>
+            <div class="page-numbers" id="pageNumber">1</div>
+            <button class="page-arrow" id="nextPage"><i class="fas fa-chevron-right"></i></button>
+        </footer>
+    </div>
+    <!-- Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <h3>Add New Project</h3>
+            <input type="text" id="newTitle" placeholder="Project Title">
+            <textarea id="newDesc" placeholder="Description"></textarea>
+            <input type="text" id="newTags" placeholder="Tags (comma separated: React, Node.js)">
+            <input type="text" id="newGithub" placeholder="GitHub Link">
+            <input type="text" id="newLive" placeholder="Live Demo Link">
+            <div class="modal-btns">
+                <button onclick="closeModal()" class="btn-cancel">Cancel</button>
+                <button onclick="addNewProject()" class="btn-save">Save Project</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="details-card">
+            <span id="closeModal">&times;</span>
+            <img id="projectImg" src="img/img-project2.png" alt="Project Image">
+
+            <div id="detailsContent"></div>
+            <div class="buttons">
+                <a href="https://github.com/Ali-Haitham00/My-Personal-Website.git" target="_blank">
+                    <div id="githubBtn">
+                        <i class="fab fa-github"></i> View Code
+                    </div>
+                </a>
+
+                <a href="https://ali-haitham00.github.io/My-Personal-Website/" target="_blank">
+                    <div id="liveBtn">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="Project.js"></script>
+</body>
+
+</html>
